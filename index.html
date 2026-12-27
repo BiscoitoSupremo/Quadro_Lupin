@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Quadro da força tarefa</title>
+    <meta
+      name="claude:search"
+      content="Quadro de investigação compartilhado para a mesa do RPG Caça ao Lupin. Os agentes penduram pistas, suspeitos, locais e documentos num quadro de cortiça, ligam tudo com fio vermelho, anexam fotos e abrem fichas de casos, suspeitos e contatos. Cada pessoa tem uma caderneta particular e recebe envelopes lacrados do mestre. Um relógio mostra o avanço de Lupin. Visual noir de pasta policial, papel velho e máquina de escrever. Também: evidence board, murder board, detective board."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="logo.svg" type="image/svg+xml">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Oswald:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="estilo.css" />
+  </head>
+  <body>
+    <header>
+      <div class="topo">
+        <h1>Caça ao Lupin</h1>
+        <p>Quadro de investigação, força-tarefa DEIC × FBI</p>
+        <button id="mini" hidden></button>
+      </div>
+      <nav role="tablist" aria-label="Abas da pasta" id="abas"></nav>
+    </header>
+    <div id="aviso" role="status" hidden></div>
+    <div class="barra" id="barra">
+      <input id="busca" type="search" placeholder="Procurar" aria-label="Procurar" autocomplete="off" />
+      <select id="filtro" aria-label="Filtrar por caso"></select>
+      <div class="novo escreve" id="novo"></div>
+    </div>
+
+    <main>
+      <section id="quadro" aria-label="Quadro de cortiça">
+        <div id="mundo"><svg id="fios" aria-hidden="true"></svg></div>
+        <div id="qvazio" hidden></div>
+        <div class="pe">
+          <div id="placar" role="status"></div>
+          <div>
+            <button class="bt escreve" id="bliga" aria-pressed="false">Ligar fio</button>
+            <button class="bt q" id="menos" aria-label="Afastar">−</button>
+            <button class="bt q" id="mais" aria-label="Aproximar">+</button>
+            <button class="bt" id="enq">Ver tudo</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="lista" hidden></section>
+      <section id="rel" hidden></section>
+      <section id="cad" hidden>
+        <div id="cadl"></div>
+        <div id="folha">
+          <input id="ntit" placeholder="Título da anotação" aria-label="Título da anotação" maxlength="140" />
+          <textarea
+            id="ntxt"
+            placeholder="Só você lê esta página. Nem o mestre enxerga pelo app."
+            aria-label="Anotação"
+          ></textarea>
+          <div class="rod">
+            <span id="nest" role="status"></span><button class="bt l" id="napg">Arrancar página</button
+            ><button class="bt" id="nlev">Copiar para o quadro</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="dlg" aria-labelledby="dtit"></dialog>
+    <dialog id="foto" aria-label="Foto ampliada">
+      <form method="dialog"><button class="bt">Fechar foto</button></form>
+      <img alt="" />
+    </dialog>
+    <dialog id="alarme" aria-labelledby="altit"></dialog>
+    <div id="toast" popover="manual" role="status"></div>
+
+    <script src="banco-local.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
